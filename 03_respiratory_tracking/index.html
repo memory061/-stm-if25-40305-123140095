@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pelacak Napas dari Bahu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Pelacak Napas dari Bahu</h1>
+        <p class="sub">Webcam membaca gerak naik-turun bahumu, lalu menghitung napas per menit.</p>
+      </div>
+      <span class="privacy-pill" title="Semua pemrosesan berjalan lokal di browser Anda">Privasi: 100% di browser · video tidak disimpan/diunggah</span>
+    </header>
+
+    <div class="layout">
+      <section class="card" aria-label="Kamera">
+        <div class="stage" id="stage">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay" width="640" height="480"></canvas>
+        </div>
+        <div class="roi-bar" id="roiBar" hidden>
+          <span class="roi-label" id="roiLabel">ROI: Otomatis (deteksi wajah) · Seret kotak di video untuk atur manual</span>
+          <button id="resetRoiBtn" type="button" class="btn-secondary btn-sm">Deteksi Ulang ROI</button>
+        </div>
+      </section>
+
+      <section class="card controls-card" aria-label="Hasil dan Kontrol">
+        <div class="rate-row">
+          <div class="rate"><span id="rate">--</span> <small>napas/menit</small></div>
+          <span id="methodBadge" class="badge">Metode B · Pose</span>
+        </div>
+        <p id="status" class="status" role="status">Tekan “Nyalakan kamera” untuk mulai.</p>
+
+        <div class="actions">
+          <button id="startBtn" type="button">Nyalakan kamera</button>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Metode Tracking</span>
+          <div class="segmented" role="group" aria-label="Pilih Metode Tracking">
+            <button type="button" id="btnMethodB" class="seg-btn active" data-method="B" aria-pressed="true">
+              B · Pose (MediaPipe)
+            </button>
+            <button type="button" id="btnMethodA" class="seg-btn" data-method="A" aria-pressed="false">
+              A · Klasik (Optical Flow)
+            </button>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <label class="field">
+            <span>Preprocessing Sinyal</span>
+            <select id="signalPreprocess">
+              <option value="on" selected>Aktif (Detrend + Band-pass 0,1–0,7 Hz)</option>
+              <option value="off">Nonaktif (Mentah tanpa filter)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Estimasi Laju</span>
+            <select id="rateMode">
+              <option value="fft" selected>FFT Spektrum (Utama)</option>
+              <option value="peaks">Hitung Puncak (Time-domain)</option>
+            </select>
+          </label>
+
+          <label class="field" id="imgPreprocessField" hidden>
+            <span>Pra-pemrosesan Gambar (Metode A)</span>
+            <select id="imgPreprocess">
+              <option value="clahe" selected>CLAHE (Kontras Lokal)</option>
+              <option value="blur">Gaussian Blur 5×5</option>
+              <option value="none">Tanpa Filter (Grayscale saja)</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="status meta" id="info">Resolusi: -- · FPS kamera: --</p>
+        <p class="status meta" id="debug">Metode B: sinyal -- · proses -- ms</p>
+
+        <h2 class="hints-title">Petunjuk</h2>
+        <ul class="hints">
+          <li>Duduk tegak, bahu kiri dan kanan terlihat jelas di kamera.</li>
+          <li>Jarak ke kamera sekitar satu lengan (±50–80 cm).</li>
+          <li>Cahaya cukup dan merata, hindari cahaya langsung dari belakang.</li>
+          <li>Duduk tenang, hindari menggeser badan saat pengukuran.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card" aria-label="Grafik napas">
+      <canvas id="chart"></canvas>
+      <p class="legend" id="chartLegend">
+        <span class="key muted"></span>Mentah (drift dibuang)
+        <span class="key accent"></span>Bersih (band-pass 0,1–0,7 Hz + halus)
+        · Naik = bahu naik · 30 detik terakhir
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
