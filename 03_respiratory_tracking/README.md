@@ -3,8 +3,8 @@
 Nama: Memory Simanjuntak
 NIM: 123140095
 
-- **URL aplikasi:** https://USERNAME.github.io/NAMA-REPO/03_respiratory_tracking/
-- **Video demo:** (tempel link)
+- **URL aplikasi:** [https://USERNAME.github.io/NAMA-REPO/03_respiratory_tracking/](https://memory061.github.io/-stm-if25-40305-123140095/03_respiratory_tracking/)
+- **Video demo:** https://drive.google.com/file/d/1OscckgDCZV2GMlS0a2jno-q3csi8kN7y/view?usp=sharing
 
 ## Cara pakai
 1. Buka URL, klik **Nyalakan kamera**, izinkan akses kamera.
